@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fábrica de monedas conmemorativas</title>
+  <style>
+    body { font: 16px/1.5 system-ui, sans-serif; max-width: 900px; margin: auto; padding: 16px; background: #faf8f3; color: #2a2620; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    .card { background: #fff; border: 1px solid #ddd5c4; border-radius: 10px; padding: 12px; margin-bottom: 12px; }
+    label { display: flex; justify-content: space-between; gap: 8px; margin: 4px 0; font-size: .9rem; }
+    input[type=number] { width: 110px; }
+    input[type=range] { width: 100%; }
+    canvas { width: 100%; height: auto; }
+  </style>
+</head>
+<body>
+  <h1>🪙 Fábrica de monedas conmemorativas</h1>
+  <p>A = 2πr² + 2πrh &nbsp;|&nbsp; C(x) = CF + cv·x (valores en COP)</p>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Moneda</h2>
+      <label>Radio r (cm) <input id="r" type="number" step="0.1" value="1.5"></label>
+      <label>Espesor h (cm) <input id="h" type="number" step="0.05" value="0.3"></label>
+      <label>Densidad bronce (g/cm³) <input id="d" type="number" step="0.1" value="8.8"></label>
+      <label>Precio material (COP/g) <input id="pm" type="number" value="30"></label>
+      <label>Mano de obra (COP/moneda) <input id="mo" type="number" value="150"></label>
+      <label>Energía (COP/moneda) <input id="en" type="number" value="80"></label>
+      <label>Precio de venta (COP) <input id="pv" type="number" value="5000"></label>
+      <label>Gastos fijos mensuales <input id="cf" type="number" value="8500000"></label>
+    </div>
+    <div class="card">
+      <h2>Empaque</h2>
+      <label>A: estuche metacrilato <input id="ea" type="number" value="900"></label>
+      <label>B: blíster cartón + PET <input id="eb" type="number" value="350"></label>
+      <label>Cantidad x (monedas/mes) <span id="xv"></span></label>
+      <input id="x" type="range" min="0" max="10000" step="50" value="3000">
+    </div>
+  </div>
+
+  <div class="card" id="resultado"></div>
+  <div class="card"><canvas id="grafica" width="800" height="280"></canvas></div>
+
+  <script src="moneda.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
